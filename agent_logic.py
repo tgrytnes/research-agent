@@ -19,9 +19,17 @@ BASE_SYSTEM_PROMPT = """You are a selective research assistant.
 
 
 def build_llm() -> ChatOpenAI:
-    model = os.getenv("MODEL_NAME", "gpt-4o-mini")
-    api_key = os.getenv("OPENAI_API_KEY")
-    base_url = os.getenv("OPENAI_API_BASE")
+    model = os.getenv("MODEL_NAME", "mistral-large-latest")
+    api_key = os.getenv("OPENAI_API_KEY") or os.getenv("MISTRAL_API_KEY")
+    base_url = os.getenv("OPENAI_API_BASE") or os.getenv("MISTRAL_API_BASE")
+
+    # Convenience: if using Mistral without an explicit base, use their OpenAI-compatible endpoint.
+    if not base_url and os.getenv("MISTRAL_API_KEY") and not os.getenv("OPENAI_API_BASE"):
+        base_url = "https://api.mistral.ai/v1"
+
+    if not api_key:
+        raise ValueError("Missing API key for base LLM (set OPENAI_API_KEY or MISTRAL_API_KEY).")
+
     return ChatOpenAI(
         model=model,
         temperature=0.2,

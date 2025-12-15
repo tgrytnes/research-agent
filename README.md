@@ -16,6 +16,7 @@ docker run -d --name research-agent -p 8000:8000 --env-file .env research-agent:
 - `SERPAPI_API_KEY` (web search)
 - `SEMANTIC_SCHOLAR_API_KEY` (research lookups)
 - `PORT` (optional, default 8000)
+- Optional provider keys (placeholders for future tools): `DEEPL_API_KEY`, `OPENWEATHERMAP_API_KEY`, `MISTRAL_API_KEY`, `WOLFRAMALPHA_APPID`, `TAVILY_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`
 
 ## Open WebUI integration
 - Add OpenAI-compatible provider:

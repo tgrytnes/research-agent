@@ -23,8 +23,8 @@ def build_llm() -> ChatOpenAI:
     api_key = os.getenv("OPENAI_API_KEY") or os.getenv("MISTRAL_API_KEY")
     base_url = os.getenv("OPENAI_API_BASE") or os.getenv("MISTRAL_API_BASE")
 
-    # Convenience: if using Mistral without an explicit base, use their OpenAI-compatible endpoint.
-    if not base_url and os.getenv("MISTRAL_API_KEY") and not os.getenv("OPENAI_API_BASE"):
+    # Default to Mistral endpoint when a Mistral key is present and no base URL is set.
+    if not base_url and os.getenv("MISTRAL_API_KEY"):
         base_url = "https://api.mistral.ai/v1"
 
     if not api_key:

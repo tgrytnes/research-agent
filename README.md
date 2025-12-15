@@ -11,7 +11,7 @@ docker run -d --name research-agent -p 8000:8000 --env-file .env research-agent:
 ```
 
 ## Environment
-- Base LLM (Mistral recommended): set `OPENAI_API_KEY=<mistral-key>`, `OPENAI_API_BASE=https://api.mistral.ai/v1`, `MODEL_NAME=mistral-large-latest` (or your chosen Mistral model).
+- Base LLM (Mistral recommended): set `MISTRAL_API_KEY=<your-key>` (or `OPENAI_API_KEY`), `MODEL_NAME=mistral-large-latest` (or another Mistral model). If no base URL is set, the service will default to `https://api.mistral.ai/v1` when a Mistral key is present.
 - `SERPAPI_API_KEY` (web search)
 - `SEMANTIC_SCHOLAR_API_KEY` (research lookups)
 - `PORT` (optional, default 8000)
